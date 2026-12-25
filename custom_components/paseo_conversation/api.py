@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import itertools
 import json
+import re
 from typing import Any
 
 import aiohttp
@@ -118,8 +119,5 @@ def parse_last_reply(content: str) -> str:
 
 
 def _is_tagged(line: str) -> bool:
-    if not line.startswith("["):
-        return False
-    end = line.find("] ")
-    tag = line[1:end] if end > 0 else ""
-    return bool(tag) and tag[0].isupper() and all(c.isalnum() or c in " _-" for c in tag)
+    """Whether a line is an entry tag, such as [Shell] date, [Toolsearch] or [home-assistant.rest_request] {...}."""
+    return re.match(r"\[[^\]\s][^\]]*\](\s|$)", line) is not None
