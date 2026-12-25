@@ -37,6 +37,13 @@
         "data": {
           "token": "Bearer token"
         }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Paseo",
+        "data": {
+          "url": "MCP server URL",
+          "token": "Bearer token"
+        }
       }
     },
     "error": {
@@ -45,7 +52,8 @@
     },
     "abort": {
       "already_configured": "This MCP server is already set up.",
-      "reauth_successful": "The token is updated."
+      "reauth_successful": "The token is updated.",
+      "reconfigure_successful": "Paseo is reconfigured."
     }
   },
   "options": {
