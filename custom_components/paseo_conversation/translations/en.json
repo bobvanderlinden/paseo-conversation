@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Paseo",
+        "description": "Paseo's MCP server, turned on under Settings → Host → MCP Server, and a Bearer token with the Orchestrate preset.",
+        "data": {
+          "url": "MCP server URL",
+          "token": "Bearer token"
+        },
+        "data_description": {
+          "url": "For example http://paseo.local:6767/mcp.",
+          "token": "Starts with pmcp_. Paseo shows it once, when you create it."
+        }
+      },
+      "agent": {
+        "title": "Agents",
+        "data": {
+          "workspace": "Workspace",
+          "provider": "Provider and model",
+          "mode": "Mode",
+          "prompt": "System prompt",
+          "timeout": "Wait for an answer",
+          "background": "Hide the agents in Paseo"
+        },
+        "data_description": {
+          "workspace": "Where the agents run. Without one, Paseo makes a new workspace for every conversation.",
+          "provider": "As provider/model, for example claude/claude-sonnet-5-5 or claude/claude-haiku-5-5.",
+          "mode": "The agent's permission mode. Nobody can approve a prompt by voice, so pick one that doesn't ask, such as bypassPermissions.",
+          "prompt": "Added to the agent's own system prompt.",
+          "timeout": "After this, the assistant says the agent is still working; when it is done, Home Assistant fires paseo_conversation_finished and shows a notification.",
+          "background": "Keep voice conversations out of Paseo's tabs, lists and notifications."
+        }
+      },
+      "reauth_confirm": {
+        "title": "New Paseo token",
+        "data": {
+          "token": "Bearer token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Can't reach Paseo's MCP server.",
+      "invalid_auth": "Paseo rejected the token."
+    },
+    "abort": {
+      "already_configured": "This MCP server is already set up.",
+      "reauth_successful": "The token is updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Agents",
+        "data": {
+          "workspace": "Workspace",
+          "provider": "Provider and model",
+          "mode": "Mode",
+          "prompt": "System prompt",
+          "timeout": "Wait for an answer",
+          "background": "Hide the agents in Paseo"
+        },
+        "data_description": {
+          "workspace": "Where the agents run. Without one, Paseo makes a new workspace for every conversation.",
+          "provider": "As provider/model, for example claude/claude-sonnet-5-5 or claude/claude-haiku-5-5.",
+          "mode": "The agent's permission mode. Nobody can approve a prompt by voice, so pick one that doesn't ask, such as bypassPermissions.",
+          "prompt": "Added to the agent's own system prompt.",
+          "timeout": "After this, the assistant says the agent is still working; when it is done, Home Assistant fires paseo_conversation_finished and shows a notification.",
+          "background": "Keep voice conversations out of Paseo's tabs, lists and notifications."
+        }
+      }
+    }
+  }
+}

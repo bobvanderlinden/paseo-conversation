@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Verbinden met Paseo",
+        "description": "De MCP-server van Paseo, aan te zetten onder Settings → Host → MCP Server, en een bearer-token met de preset Orchestrate.",
+        "data": {
+          "url": "URL van de MCP-server",
+          "token": "Bearer-token"
+        },
+        "data_description": {
+          "url": "Bijvoorbeeld http://paseo.local:6767/mcp.",
+          "token": "Begint met pmcp_. Paseo laat het één keer zien, als je het aanmaakt."
+        }
+      },
+      "agent": {
+        "title": "Agents",
+        "data": {
+          "workspace": "Workspace",
+          "provider": "Provider en model",
+          "mode": "Modus",
+          "prompt": "Systeemprompt",
+          "timeout": "Wachten op een antwoord",
+          "background": "Agents verbergen in Paseo"
+        },
+        "data_description": {
+          "workspace": "Waar de agents draaien. Zonder workspace maakt Paseo voor elk gesprek een nieuwe.",
+          "provider": "Als provider/model, bijvoorbeeld claude/claude-sonnet-5-5 of claude/claude-haiku-5-5.",
+          "mode": "De permissiemodus van de agent. Via spraak kan niemand toestemming geven, dus kies een modus die niets vraagt, zoals bypassPermissions.",
+          "prompt": "Komt bij de eigen systeemprompt van de agent.",
+          "timeout": "Daarna zegt de assistent dat de agent er nog mee bezig is; als die klaar is, vuurt Home Assistant paseo_conversation_finished af en toont een melding.",
+          "background": "Spraakgesprekken niet in de tabbladen, lijsten en meldingen van Paseo."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nieuw Paseo-token",
+        "data": {
+          "token": "Bearer-token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kan de MCP-server van Paseo niet bereiken.",
+      "invalid_auth": "Paseo weigert het token."
+    },
+    "abort": {
+      "already_configured": "Deze MCP-server is al ingesteld.",
+      "reauth_successful": "Het token is bijgewerkt."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Agents",
+        "data": {
+          "workspace": "Workspace",
+          "provider": "Provider en model",
+          "mode": "Modus",
+          "prompt": "Systeemprompt",
+          "timeout": "Wachten op een antwoord",
+          "background": "Agents verbergen in Paseo"
+        },
+        "data_description": {
+          "workspace": "Waar de agents draaien. Zonder workspace maakt Paseo voor elk gesprek een nieuwe.",
+          "provider": "Als provider/model, bijvoorbeeld claude/claude-sonnet-5-5 of claude/claude-haiku-5-5.",
+          "mode": "De permissiemodus van de agent. Via spraak kan niemand toestemming geven, dus kies een modus die niets vraagt, zoals bypassPermissions.",
+          "prompt": "Komt bij de eigen systeemprompt van de agent.",
+          "timeout": "Daarna zegt de assistent dat de agent er nog mee bezig is; als die klaar is, vuurt Home Assistant paseo_conversation_finished af en toont een melding.",
+          "background": "Spraakgesprekken niet in de tabbladen, lijsten en meldingen van Paseo."
+        }
+      }
+    }
+  }
+}
